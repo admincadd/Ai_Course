@@ -4,34 +4,34 @@
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
 
   /* Brand Palette (CADD Mantra) */
-  --navy-950: #07111f;
-  --navy-900: #0b1b33;
-  --navy-800: #102844;
-  --navy-100: #1b3550;
-  --navy-50: #11243a;
+  --navy-950: #071b36;
+  --navy-900: #142b55;
+  --navy-800: #0878f9;
+  --navy-100: #d6e7fb;
+  --navy-50: #eaf3ff;
 
-  --red-700: #a51d2e;
+  --red-700: #a91b2b;
   --red-600: #c82032;
-  --red-100: #3a202e;
-  --red-50: #271d2a;
+  --red-100: #f7dce1;
+  --red-50: #fff1f3;
 
-  --gold-600: #d3a634;
-  --gold-500: #f5c64b;
-  --gold-400: #f5c64b;
-  --gold-100: #352f24;
+  --gold-600: #1385a1;
+  --gold-500: #20c8e8;
+  --gold-400: #20c8e8;
+  --gold-100: #e2f9fd;
 
   --whatsapp-600: #15803d;
   --whatsapp-700: #166534;
 
   /* Neutrals */
-  --white: #f4f7fb;
-  --slate-50: #0e1d32;
-  --slate-100: #13243a;
-  --slate-200: #213650;
-  --slate-300: #40546c;
-  --slate-600: #9cacc0;
-  --slate-700: #cad5e2;
-  --slate-900: #f4f7fb;
+  --white: #ffffff;
+  --slate-50: #f5f9ff;
+  --slate-100: #eaf3ff;
+  --slate-200: #dce7f5;
+  --slate-300: #c4d3e5;
+  --slate-600: #52657f;
+  --slate-700: #142b55;
+  --slate-900: #142b55;
 
   /* Spacing (8px base system) */
   --space-1: 8px;
@@ -50,10 +50,10 @@
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 10px;
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.18);
-  --shadow-sm: 0 12px 28px -12px rgba(0, 0, 0, 0.55);
-  --shadow-md: 0 18px 42px -16px rgba(0, 0, 0, 0.65);
+  --shadow-xs: 0 2px 8px rgba(20, 43, 85, 0.06);
+  --shadow-sm: 0 16px 38px -18px rgba(20, 43, 85, 0.2);
+  --shadow-md: 0 22px 50px -20px rgba(20, 43, 85, 0.24);
 
   /* Focus */
-  --focus-ring: 0 0 0 3px rgba(72, 217, 255, 0.34);
+  --focus-ring: 0 0 0 3px rgba(8, 120, 249, 0.28);
 }

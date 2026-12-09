@@ -99,6 +99,8 @@ export function EnquiryForm({ open, onClose }) {
         },
         body: formData.toString(),
       });
+      setValues(INITIAL_VALUES);
+      setErrors({});
       setStatus('submitted');
     } catch {
       setStatus('error');

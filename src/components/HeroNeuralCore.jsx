@@ -31,8 +31,8 @@ function createParticleTexture() {
     size / 2
   );
   grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-  grad.addColorStop(0.35, 'rgba(72, 217, 255, 0.75)');
-  grad.addColorStop(1, 'rgba(72, 217, 255, 0)');
+  grad.addColorStop(0.35, 'rgba(32, 200, 232, 0.75)');
+  grad.addColorStop(1, 'rgba(32, 200, 232, 0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
 
@@ -84,20 +84,20 @@ export default function HeroNeuralCore() {
     camera.position.set(0, 0.15, isMobile ? 7.4 : 6.4);
 
     // Volumetric studio lighting
-    const ambient = new THREE.AmbientLight(0x9ec5ff, 0.7);
+    const ambient = new THREE.AmbientLight(0xc5e4ff, 0.85);
     scene.add(ambient);
 
-    const keyLight = new THREE.PointLight(0x48d9ff, 3.2, 20);
+    const keyLight = new THREE.PointLight(0x20c8e8, 3.2, 20);
     keyLight.position.set(3.2, 2.8, 4.0);
     scene.add(keyLight);
 
-    const rimLight = new THREE.PointLight(0xc82032, 1.8, 16);
+    const rimLight = new THREE.PointLight(0x8b7bff, 1.6, 16);
     rimLight.position.set(-3.8, -2.0, -2.2);
     scene.add(rimLight);
 
-    const goldLight = new THREE.PointLight(0xf5c64b, 1.6, 14);
-    goldLight.position.set(-2.5, 3.0, 2.0);
-    scene.add(goldLight);
+    const violetLight = new THREE.PointLight(0x8b7bff, 1.2, 14);
+    violetLight.position.set(-2.5, 3.0, 2.0);
+    scene.add(violetLight);
 
     // Root assembly for entrance + pointer parallax
     const root = new THREE.Group();
@@ -114,8 +114,8 @@ export default function HeroNeuralCore() {
     const nucleusGeo = track(new THREE.OctahedronGeometry(0.46, 0));
     const nucleusMat = track(
       new THREE.MeshStandardMaterial({
-        color: 0xf5c64b,
-        emissive: 0xf5c64b,
+        color: 0x20c8e8,
+        emissive: 0x20c8e8,
         emissiveIntensity: 0.75,
         metalness: 0.35,
         roughness: 0.2,
@@ -128,9 +128,9 @@ export default function HeroNeuralCore() {
     const innerGeo = track(new THREE.IcosahedronGeometry(1.12, 1));
     const innerMat = track(
       new THREE.MeshStandardMaterial({
-        color: 0x0b2547,
-        emissive: 0x0d3659,
-        emissiveIntensity: 0.5,
+        color: 0x2563a6,
+        emissive: 0x124b8b,
+        emissiveIntensity: 0.38,
         metalness: 0.65,
         roughness: 0.18,
         transparent: true,
@@ -171,23 +171,23 @@ export default function HeroNeuralCore() {
     };
 
     const ringCyan = createOrbitRing(2.05, 0.012, 0x48d9ff, 0.58, 1.15, 0.35);
-    const ringGold = createOrbitRing(2.35, 0.01, 0xf5c64b, 0.42, -0.95, 0.55);
+    const ringViolet = createOrbitRing(2.35, 0.01, 0x8b7bff, 0.42, -0.95, 0.55);
     const ringCrimson = createOrbitRing(1.78, 0.01, 0xc82032, 0.48, 0.5, -0.75);
-    root.add(ringCyan, ringGold, ringCrimson);
+    root.add(ringCyan, ringViolet, ringCrimson);
 
     // Orbiting satellite nodes on rings
     const satGeo = track(new THREE.SphereGeometry(0.055, 12, 12));
     const satCyanMat = track(new THREE.MeshBasicMaterial({ color: 0x48d9ff }));
-    const satGoldMat = track(new THREE.MeshBasicMaterial({ color: 0xf5c64b }));
+    const satVioletMat = track(new THREE.MeshBasicMaterial({ color: 0x8b7bff }));
     const satRedMat = track(new THREE.MeshBasicMaterial({ color: 0xc82032 }));
 
     const sat1 = new THREE.Mesh(satGeo, satCyanMat);
     sat1.position.set(2.05, 0, 0);
     ringCyan.add(sat1);
 
-    const sat2 = new THREE.Mesh(satGeo, satGoldMat);
+    const sat2 = new THREE.Mesh(satGeo, satVioletMat);
     sat2.position.set(-2.35, 0, 0);
-    ringGold.add(sat2);
+    ringViolet.add(sat2);
 
     const sat3 = new THREE.Mesh(satGeo, satRedMat);
     sat3.position.set(0, 1.78, 0);
@@ -271,7 +271,7 @@ export default function HeroNeuralCore() {
       new THREE.PointsMaterial({
         size: isMobile ? 0.09 : 0.08,
         map: particleTex || undefined,
-        color: 0x48d9ff,
+        color: 0x20c8e8,
         transparent: true,
         opacity: 0.55,
         depthWrite: false,
@@ -336,7 +336,7 @@ export default function HeroNeuralCore() {
         neuralGroup.rotation.y = elapsed * 0.07;
 
         ringCyan.rotation.z = elapsed * 0.22;
-        ringGold.rotation.z = -elapsed * 0.16;
+        ringViolet.rotation.z = -elapsed * 0.16;
         ringCrimson.rotation.z = elapsed * 0.28;
 
         particles.rotation.y = elapsed * 0.02;
