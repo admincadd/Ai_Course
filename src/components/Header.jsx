@@ -23,7 +23,7 @@ export function Header() {
     <header className="site-header">
       <div className="container site-header__inner">
         <a href="#overview" aria-label="CADD Mantra AI Power Skills Home">
-          <BrandLogo variant="dark" />
+          <BrandLogo variant="light" />
         </a>
 
         <nav className="site-nav" aria-label="Primary navigation">

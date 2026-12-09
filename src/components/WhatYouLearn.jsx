@@ -1,5 +1,14 @@
 import { LEARNING_CATEGORIES } from '../data/courseData';
 import { Icon } from './Icons';
+import claudeLogo from '../assets/ai-tools/claude-ai.png';
+import chatGptLogo from '../assets/ai-tools/chatgpt.png';
+import geminiLogo from '../assets/ai-tools/google-gemini.png';
+
+const AI_TOOLS = [
+  { name: 'Claude AI', logo: claudeLogo },
+  { name: 'ChatGPT', logo: chatGptLogo },
+  { name: 'Google Gemini', logo: geminiLogo },
+];
 
 export function WhatYouLearn() {
   return (
@@ -27,6 +36,22 @@ export function WhatYouLearn() {
               <p className="learn-card__desc">{category.description}</p>
             </article>
           ))}
+        </div>
+
+        <div className="ai-tools" aria-labelledby="ai-tools-title">
+          <div className="ai-tools__header">
+            <span className="section-eyebrow">AI Tools</span>
+            <h3 className="ai-tools__title" id="ai-tools-title">
+              Tools you&apos;ll explore
+            </h3>
+          </div>
+          <ul className="ai-tools__grid">
+            {AI_TOOLS.map((tool) => (
+              <li className="ai-tool" key={tool.name}>
+                <img className="ai-tool__logo" src={tool.logo} alt={tool.name} />
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

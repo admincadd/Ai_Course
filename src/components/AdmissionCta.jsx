@@ -1,11 +1,7 @@
-import { useState } from 'react';
 import { PHONE_HREF, WHATSAPP_HREF } from '../data/courseData';
-import { EnquiryForm } from './EnquiryForm';
 import { Icon } from './Icons';
 
 export function AdmissionCta() {
-  const [formOpen, setFormOpen] = useState(false);
-
   return (
     <section id="admission" className="cta-banner">
       <div className="container">
@@ -19,14 +15,10 @@ export function AdmissionCta() {
           </div>
 
           <div className="cta-banner__actions">
-            <button
-              type="button"
-              className="btn btn--ghost-light"
-              onClick={() => setFormOpen(true)}
-            >
+            <a href="#hero-enquiry" className="btn btn--ghost-light">
               <span>Open Enquiry Form</span>
               <Icon name="arrowRight" size={18} />
-            </button>
+            </a>
 
             <a
               href={WHATSAPP_HREF}
@@ -45,7 +37,6 @@ export function AdmissionCta() {
           </div>
         </div>
       </div>
-      <EnquiryForm open={formOpen} onClose={() => setFormOpen(false)} />
     </section>
   );
 }
