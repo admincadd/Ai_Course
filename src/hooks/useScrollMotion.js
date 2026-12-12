@@ -28,15 +28,18 @@ export function useScrollMotion(rootRef) {
         clearProps: 'transform,opacity',
       });
 
-      gsap.from('.hero-hud-card', {
-        y: 18,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.12,
-        delay: 0.3,
-        ease: 'power2.out',
-        clearProps: 'transform,opacity',
-      });
+      const heroHudCards = gsap.utils.toArray('.hero-hud-card');
+      if (heroHudCards.length) {
+        gsap.from(heroHudCards, {
+          y: 18,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.12,
+          delay: 0.3,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+        });
+      }
 
       // Scroll-triggered section reveals
       gsap.utils.toArray('.reveal-block').forEach((el) => {

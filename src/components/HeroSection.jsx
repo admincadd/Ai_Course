@@ -70,8 +70,13 @@ export function HeroSection() {
               <span>{COURSE_META.badge}</span>
             </div>
 
-            <h1 className="hero-cinema__title hero-reveal">{COURSE_META.title}</h1>
-            <p className="hero-cinema__subheading hero-reveal">{COURSE_META.subheading}</p>
+            <h1 className="hero-cinema__title hero-reveal">
+              Master AI. Transform the Way You Work.
+            </h1>
+            <p className="hero-cinema__subheading hero-reveal">
+              Build practical AI skills through structured learning, hands-on exercises and
+              real-world applications.
+            </p>
             <p className="hero-cinema__copy hero-reveal">{COURSE_META.summary}</p>
 
             <div className="hero-cinema__facts" aria-label="Course key details">
@@ -90,6 +95,16 @@ export function HeroSection() {
             </div>
 
             <div className="hero-cinema__actions">
+              <a href="#hero-enquiry" className="btn btn--primary">
+                <span>Enquire now</span>
+                <Icon name="arrowRight" size={18} />
+              </a>
+
+              <a href="#syllabus" className="btn btn--secondary">
+                <span>Explore course</span>
+                <Icon name="arrowRight" size={18} />
+              </a>
+
               <a
                 href={WHATSAPP_HREF}
                 target="_blank"
@@ -98,11 +113,6 @@ export function HeroSection() {
               >
                 <Icon name="whatsapp" size={18} />
                 <span>Enquire on WhatsApp</span>
-              </a>
-
-              <a href="#syllabus" className="btn btn--secondary">
-                <span>Explore the syllabus</span>
-                <Icon name="arrowRight" size={18} />
               </a>
             </div>
           </div>

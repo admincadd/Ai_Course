@@ -27,6 +27,7 @@ export const COURSE_META = {
 
 export const NAV_LINKS = [
   { label: 'Overview', href: '#overview' },
+  { label: 'Prompt lab', href: '#prompt-playground' },
   { label: "What you'll learn", href: '#what-you-learn' },
   { label: 'Course syllabus', href: '#syllabus' },
   { label: 'Who can join', href: '#who-can-join' },
