@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { COURSE_META, WHATSAPP_HREF } from '../data/courseData';
 import { Icon } from './Icons';
 import { HeroCoreFallback } from './HeroCoreFallback';
@@ -7,9 +7,61 @@ import { EnquiryForm } from './EnquiryForm';
 const HeroNeuralCore = lazy(() => import('./HeroNeuralCore'));
 
 export function HeroSection() {
+  const heroRef = useRef(null);
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    const supportsPointer = window.matchMedia(
+      '(hover: hover) and (pointer: fine)'
+    ).matches;
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    if (!hero || !supportsPointer || prefersReducedMotion) return undefined;
+
+    let frameId = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+    const updatePointer = (event) => {
+      const bounds = hero.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      pointerX = ((event.clientX - bounds.left) / bounds.width - 0.5) * 10;
+      pointerY = ((event.clientY - bounds.top) / bounds.height - 0.5) * 7;
+      if (frameId) return;
+      frameId = window.requestAnimationFrame(() => {
+        hero.style.setProperty('--hero-pointer-x', `${pointerX}px`);
+        hero.style.setProperty('--hero-pointer-y', `${pointerY}px`);
+        frameId = 0;
+      });
+    };
+    const resetPointer = () => {
+      pointerX = 0;
+      pointerY = 0;
+      if (frameId) return;
+      frameId = window.requestAnimationFrame(() => {
+        hero.style.setProperty('--hero-pointer-x', '0px');
+        hero.style.setProperty('--hero-pointer-y', '0px');
+        frameId = 0;
+      });
+    };
+
+    hero.addEventListener('pointermove', updatePointer, { passive: true });
+    hero.addEventListener('pointerleave', resetPointer);
+    return () => {
+      if (frameId) window.cancelAnimationFrame(frameId);
+      hero.removeEventListener('pointermove', updatePointer);
+      hero.removeEventListener('pointerleave', resetPointer);
+      hero.style.removeProperty('--hero-pointer-x');
+      hero.style.removeProperty('--hero-pointer-y');
+    };
+  }, []);
+
   return (
-    <section id="overview" className="hero hero-cinema">
-      <div className="hero-cinema__grid" aria-hidden="true" />
+    <section id="overview" ref={heroRef} className="hero hero-cinema">
+      <div className="hero-cinema__grid" aria-hidden="true">
+        <div className="hero-cinema__pointer-glow" />
+        <div className="hero-cinema__light-streak" />
+      </div>
       <div className="container hero-cinema__layout">
         <div className="hero-cinema__main">
           <div className="hero-cinema__content">
@@ -49,7 +101,7 @@ export function HeroSection() {
               </a>
 
               <a href="#syllabus" className="btn btn--secondary">
-                <span>Explore Syllabus</span>
+                <span>Explore the syllabus</span>
                 <Icon name="arrowRight" size={18} />
               </a>
             </div>
@@ -73,7 +125,7 @@ export function HeroSection() {
         <EnquiryForm inline />
       </div>
       <a className="hero-cinema__scroll" href="#highlights">
-        <span>SCROLL TO EXPLORE</span>
+        <span>Scroll to explore</span>
         <span className="hero-cinema__scroll-line" />
       </a>
     </section>

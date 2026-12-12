@@ -22,7 +22,7 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <a href="#overview" aria-label="CADD Mantra AI Power Skills Home">
+        <a href="#overview" aria-label="CADD Mantra AI Power Skills home">
           <BrandLogo variant="light" />
         </a>
 
@@ -36,7 +36,7 @@ export function Header() {
 
         <div className="header-actions">
           <a href="#admission" className="btn btn--primary btn--sm header-cta">
-            Enquire Now
+            Enquire now
           </a>
 
           <button
@@ -72,7 +72,7 @@ export function Header() {
               className="btn btn--primary mobile-drawer__cta"
               onClick={closeMenu}
             >
-              Enquire Now
+              Enquire now
             </a>
           </div>
         </div>

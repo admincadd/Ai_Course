@@ -29,14 +29,14 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="footer-heading">Contact &amp; Venue</h3>
+            <h3 className="footer-heading">Contact and venue</h3>
             <p className="footer-contact-item">
               {COURSE_META.venueName}
               <br />
               {COURSE_META.venueAddress}
             </p>
             <p className="footer-contact-item">
-              Call / WhatsApp:{' '}
+              Call or WhatsApp:{' '}
               <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
             </p>
             <p className="footer-contact-item">

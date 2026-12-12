@@ -15,7 +15,7 @@ export function WhatYouLearn() {
     <section id="what-you-learn" className="section">
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">What You&apos;ll Learn</span>
+          <span className="section-eyebrow">What you&apos;ll learn</span>
           <h2 className="section-title">Practical AI skills across six core areas</h2>
           <p className="section-subtitle">
             From setting up AI assistants safely to building structured prompts, verified
@@ -40,7 +40,7 @@ export function WhatYouLearn() {
 
         <div className="ai-tools" aria-labelledby="ai-tools-title">
           <div className="ai-tools__header">
-            <span className="section-eyebrow">AI Tools</span>
+            <span className="section-eyebrow">AI tools</span>
             <h3 className="ai-tools__title" id="ai-tools-title">
               Tools you&apos;ll explore
             </h3>

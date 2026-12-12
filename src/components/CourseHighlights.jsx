@@ -2,7 +2,7 @@ import { COURSE_HIGHLIGHTS } from '../data/courseData';
 
 export function CourseHighlights() {
   return (
-    <section className="highlights-section" aria-label="Course highlights">
+    <section id="highlights" className="highlights-section" aria-label="Course highlights">
       <div className="container">
         <div className="highlights-grid">
           {COURSE_HIGHLIGHTS.map((item) => (

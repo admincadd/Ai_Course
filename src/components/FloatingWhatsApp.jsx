@@ -1,36 +1,48 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { PHONE_DISPLAY, PHONE_HREF, WHATSAPP_HREF } from '../data/courseData';
-import { Icon } from './Icons';
 
 export function FloatingWhatsApp() {
-  const actionsRef = useRef(null);
-  const [overlapsContent, setOverlapsContent] = useState(true);
+  const callRef = useRef(null);
+  const whatsappRef = useRef(null);
+  const [overlapsForm, setOverlapsForm] = useState({
+    call: true,
+    whatsapp: true,
+  });
 
   useLayoutEffect(() => {
-    const actions = actionsRef.current;
-    const protectedZones = document.querySelectorAll(
-      '.hero-enquiry, .hero-cinema__stage'
-    );
-    if (!actions || !protectedZones.length) {
-      setOverlapsContent(false);
+    const formZones = document.querySelectorAll('.hero-enquiry');
+    const buttons = [
+      { key: 'call', element: callRef.current },
+      { key: 'whatsapp', element: whatsappRef.current },
+    ].filter((button) => button.element);
+    if (!buttons.length || !formZones.length) {
+      setOverlapsForm({ call: false, whatsapp: false });
       return undefined;
     }
 
     let frameId = 0;
     const checkOverlap = () => {
-      const actionsRect = actions.getBoundingClientRect();
-      const overlaps = Array.from(protectedZones).some((zone) => {
-        const zoneRect = zone.getBoundingClientRect();
-        return (
-          actionsRect.width > 0 &&
-          actionsRect.height > 0 &&
-          actionsRect.left < zoneRect.right &&
-          actionsRect.right > zoneRect.left &&
-          actionsRect.top < zoneRect.bottom &&
-          actionsRect.bottom > zoneRect.top
-        );
+      setOverlapsForm((current) => {
+        const next = { ...current };
+        buttons.forEach(({ key, element }) => {
+          const buttonRect = element.getBoundingClientRect();
+          const clearance = 4;
+          next[key] = Array.from(formZones).some((zone) => {
+            const zoneRect = zone.getBoundingClientRect();
+            return (
+              buttonRect.width > 0 &&
+              buttonRect.height > 0 &&
+              buttonRect.left - clearance < zoneRect.right &&
+              buttonRect.right + clearance > zoneRect.left &&
+              buttonRect.top - clearance < zoneRect.bottom &&
+              buttonRect.bottom + clearance > zoneRect.top
+            );
+          });
+        });
+        return current.call === next.call && current.whatsapp === next.whatsapp
+          ? current
+          : next;
       });
-      setOverlapsContent((current) => (current === overlaps ? current : overlaps));
     };
 
     const scheduleCheck = () => {
@@ -48,8 +60,8 @@ export function FloatingWhatsApp() {
     let resizeObserver;
     if (typeof ResizeObserver !== 'undefined') {
       resizeObserver = new ResizeObserver(scheduleCheck);
-      resizeObserver.observe(actions);
-      protectedZones.forEach((zone) => resizeObserver.observe(zone));
+      buttons.forEach(({ element }) => resizeObserver.observe(element));
+      formZones.forEach((zone) => resizeObserver.observe(zone));
     }
 
     return () => {
@@ -61,35 +73,47 @@ export function FloatingWhatsApp() {
   }, []);
 
   return (
-    <div
-      ref={actionsRef}
-      className="floating-contact-actions"
-      data-overlaps-content={overlapsContent}
-      aria-hidden={overlapsContent}
-      inert={overlapsContent}
-    >
+    <div className="floating-contact-actions">
       <a
+        ref={callRef}
         href={PHONE_HREF}
         className="floating-contact floating-contact--call"
+        data-overlaps-form={overlapsForm.call}
+        aria-hidden={overlapsForm.call}
+        inert={overlapsForm.call}
         aria-label={`Call CADD Mantra at ${PHONE_DISPLAY}`}
         title={`Call ${PHONE_DISPLAY}`}
       >
-        <span className="floating-contact__icon">
-          <Icon name="phone" size={21} />
-        </span>
+        <img
+          className="floating-contact__icon"
+          src={`${import.meta.env.BASE_URL}contact-icons/call.png`}
+          alt=""
+          width="42"
+          height="42"
+          decoding="async"
+        />
         <span className="floating-contact__label">Call us</span>
       </a>
       <a
+        ref={whatsappRef}
         href={WHATSAPP_HREF}
         target="_blank"
         rel="noopener noreferrer"
         className="floating-contact floating-contact--whatsapp"
+        data-overlaps-form={overlapsForm.whatsapp}
+        aria-hidden={overlapsForm.whatsapp}
+        inert={overlapsForm.whatsapp}
         aria-label="Enquire on WhatsApp"
         title="Enquire on WhatsApp"
       >
-        <span className="floating-contact__icon">
-          <Icon name="whatsapp" size={22} />
-        </span>
+        <img
+          className="floating-contact__icon"
+          src={`${import.meta.env.BASE_URL}contact-icons/whatsapp.png`}
+          alt=""
+          width="42"
+          height="42"
+          decoding="async"
+        />
         <span className="floating-contact__label">WhatsApp</span>
       </a>
     </div>

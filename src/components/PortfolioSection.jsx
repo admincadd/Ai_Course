@@ -6,7 +6,7 @@ export function PortfolioSection() {
     <section id="portfolio" className="section portfolio-section">
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">Practical Learning &amp; Portfolio</span>
+          <span className="section-eyebrow">Practical learning and portfolio</span>
           <h2 className="section-title">Tangible deliverables built across 21 sessions</h2>
           <p className="section-subtitle">
             Each module culminates in structured portfolio items and a final five-minute capstone
@@ -22,7 +22,7 @@ export function PortfolioSection() {
             width="1100"
             height="550"
           />
-          <figcaption>IDEAS BECOME WORKING DELIVERABLES</figcaption>
+          <figcaption>Ideas become working deliverables</figcaption>
         </figure>
 
         <div className="portfolio-grid">

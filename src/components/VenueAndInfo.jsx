@@ -6,7 +6,7 @@ export function VenueAndInfo() {
     <section id="contact" className="section">
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">Course Information &amp; Venue</span>
+          <span className="section-eyebrow">Course information and venue</span>
           <h2 className="section-title">Batch schedule and training centre</h2>
           <p className="section-subtitle">
             Classes are conducted at the CADD Mantra training centre in Hazratganj, Lucknow.
@@ -17,7 +17,7 @@ export function VenueAndInfo() {
           <div className="info-card">
             <h3 className="info-card__heading">
               <Icon name="calendar" size={20} />
-              <span>Batch Schedule</span>
+              <span>Batch schedule</span>
             </h3>
 
             <dl className="info-list">
@@ -26,15 +26,15 @@ export function VenueAndInfo() {
                 <dd className="info-row__value">{COURSE_META.title}</dd>
               </div>
               <div className="info-row">
-                <dt className="info-row__label">Starting Date</dt>
+                <dt className="info-row__label">Start date</dt>
                 <dd className="info-row__value">{COURSE_META.startDate}</dd>
               </div>
               <div className="info-row">
-                <dt className="info-row__label">Class Time</dt>
+                <dt className="info-row__label">Class time</dt>
                 <dd className="info-row__value">{COURSE_META.classTime}</dd>
               </div>
               <div className="info-row">
-                <dt className="info-row__label">Duration</dt>
+                <dt className="info-row__label">Course duration</dt>
                 <dd className="info-row__value">{COURSE_META.duration}</dd>
               </div>
             </dl>
@@ -43,7 +43,7 @@ export function VenueAndInfo() {
           <div className="info-card">
             <h3 className="info-card__heading">
               <Icon name="mapPin" size={20} />
-              <span>Training Centre Venue</span>
+              <span>Training centre</span>
             </h3>
 
             <address className="venue-address">

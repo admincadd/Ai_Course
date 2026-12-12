@@ -13,10 +13,10 @@ export const COURSE_META = {
   tagline: 'Learn AI. Apply AI. Think Smarter.',
   badge: 'ADMISSIONS OPEN',
   title: 'AI Power Skills',
-  subheading: 'Work Smarter with Artificial Intelligence',
+  subheading: 'Work smarter with artificial intelligence',
   summary:
     'A practical, hands-on programme to help you use AI confidently in everyday and professional work.',
-  duration: '21 Sessions | 21 Contact Hours',
+  duration: '21 sessions · 21 contact hours',
   sessionFormat: '21 sessions × 1 hour (21 contact hours)',
   startDate: '22 December 2026',
   classTime: '11:00 AM',
@@ -27,9 +27,9 @@ export const COURSE_META = {
 
 export const NAV_LINKS = [
   { label: 'Overview', href: '#overview' },
-  { label: "What You'll Learn", href: '#what-you-learn' },
-  { label: 'Course Syllabus', href: '#syllabus' },
-  { label: 'Who Can Join', href: '#who-can-join' },
+  { label: "What you'll learn", href: '#what-you-learn' },
+  { label: 'Course syllabus', href: '#syllabus' },
+  { label: 'Who can join', href: '#who-can-join' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -40,9 +40,9 @@ export const COURSE_HIGHLIGHTS = [
     detail: 'Structured day-by-day curriculum across three core modules.',
   },
   {
-    value: '1 Hr',
+    value: '1 hour',
     label: '1 hour per session',
-    detail: 'Focused 21 contact hours scheduled from 11:00 AM.',
+    detail: 'One focused hour per class, with sessions scheduled at 11:00 AM.',
   },
   {
     value: 'Lab',
@@ -65,44 +65,44 @@ export const LEARNING_CATEGORIES = [
   {
     number: '01',
     icon: 'cpu',
-    title: 'Use AI Tools Confidently',
+    title: 'Use AI tools confidently',
     description:
       'Understand how generative AI systems work, configure privacy and data-control settings, and select the right assistant for each task.',
   },
   {
     number: '02',
     icon: 'sliders',
-    title: 'Write Effective Prompts',
+    title: 'Write effective prompts',
     description:
       'Apply a structured six-stage instruction framework, debug flawed prompts, and build a reusable library of 20 tested templates.',
   },
   {
     number: '03',
     icon: 'mail',
-    title: 'Emails, Reports and Resumes',
+    title: 'Emails, reports and resumes',
     description:
-      'Draft purpose-first business correspondence, one-page reports, standard operating procedures, meeting minutes, and edited documents.',
+      'Draft clear business correspondence, one-page reports, standard operating procedures, meeting minutes, and edited documents.',
   },
   {
     number: '04',
     icon: 'searchCheck',
-    title: 'Research and Fact-Check AI',
+    title: 'Research and fact-check AI',
     description:
       'Scope researchable questions, identify quality sources, spot AI error categories, and compile evidence-based research briefs.',
   },
   {
     number: '05',
     icon: 'presentation',
-    title: 'Slides, Posters and Visuals',
+    title: 'Slides, posters and visuals',
     description:
-      'Structure five-slide presentations with speaker notes, write visual briefs for awareness posters, and plan 60-second video scripts.',
+      'Create five-slide presentations with speaker notes, write visual briefs for awareness posters, and plan 60-second video scripts.',
   },
   {
     number: '06',
     icon: 'barChart',
-    title: 'Data, Excel and Smart Decisions',
+    title: 'Data, Excel and smart decisions',
     description:
-      'Clean datasets, generate and manually verify spreadsheet formulas, create accurate charts, and apply structured decision frameworks.',
+      'Clean datasets, generate and manually verify spreadsheet formulas, create accurate charts, and use structured decision frameworks.',
   },
 ];
 
@@ -110,7 +110,7 @@ export const SYLLABUS_MODULES = [
   {
     id: 'module-1',
     code: 'MODULE 1',
-    title: 'FOUNDATIONS OF APPLIED AI & STRUCTURED COMMUNICATION',
+    title: 'Foundations of applied AI and structured communication',
     dayRange: 'Days 1–7',
     summary:
       'Build mental models of generative AI, configure your digital workspace safely, master the six-stage instruction framework, and produce reusable templates and business messages.',
@@ -214,7 +214,7 @@ export const SYLLABUS_MODULES = [
   {
     id: 'module-2',
     code: 'MODULE 2',
-    title: 'BUSINESS DOCUMENTATION, RESEARCH & KNOWLEDGE MANAGEMENT',
+    title: 'Business documentation, research and knowledge management',
     dayRange: 'Days 8–14',
     summary:
       'Produce reports, SOPs, summaries, and meeting trackers; plan structured research, verify AI outputs against primary sources, create study kits, and compile an evidence-based brief.',
@@ -315,7 +315,7 @@ export const SYLLABUS_MODULES = [
   {
     id: 'module-3',
     code: 'MODULE 3',
-    title: 'COMMUNICATION DESIGN, DATA ANALYSIS AND CAPSTONE',
+    title: 'Communication design, data analysis and capstone',
     dayRange: 'Days 15–21',
     summary:
       'Design presentations, posters, and video scripts; clean datasets and analyse spreadsheet charts responsibly; map a capstone workflow and present your portfolio.',
@@ -416,37 +416,37 @@ export const SYLLABUS_MODULES = [
 
 export const PORTFOLIO_OUTCOMES = [
   {
-    tag: 'Day 6 · Portfolio Item 1',
+    tag: 'Day 6 · Portfolio item 1',
     title: 'Prompt templates and instruction library',
     description:
-      'A categorised collection of 20 tested, reusable prompt templates built with placeholders across study, office, and business scenarios.',
+      'A categorised collection of 20 tested, reusable prompt templates with placeholders for study, office, and business scenarios.',
   },
   {
-    tag: 'Day 7 · Portfolio Item 2',
+    tag: 'Day 7 · Portfolio item 2',
     title: 'Professional business messages',
     description:
-      'Five finalised messages—covering requests, follow-ups, applications, replies, or escalations—reviewed for accuracy and tone.',
+      'Five finalised messages for requests, follow-ups, applications, replies, or escalations, reviewed for accuracy and tone.',
   },
   {
-    tag: 'Days 8–10 · Portfolio Items 3 & 4',
+    tag: 'Days 8–10 · Portfolio items 3 and 4',
     title: 'Reports, SOPs and meeting documentation',
     description:
       'A one-page business report, a stepwise Standard Operating Procedure, multi-level summaries, meeting minutes, and an action tracker.',
   },
   {
-    tag: 'Days 11–14 · Portfolio Item 5',
+    tag: 'Days 11–14 · Portfolio item 5',
     title: 'Research brief and verification checklist',
     description:
       'A two-page evidence-based research brief backed by a research scoping sheet, source plan, and error audit record.',
   },
   {
-    tag: 'Days 15–17 · Portfolio Items 6, 7 & 8',
+    tag: 'Days 15–17 · Portfolio items 6, 7 and 8',
     title: 'Presentation, poster and visual content',
     description:
       'A five-slide presentation with speaker notes, an event or awareness poster with supporting visuals, and a 60-second video script pack.',
   },
   {
-    tag: 'Days 18–19 · Portfolio Items 9 & 10',
+    tag: 'Days 18–19 · Portfolio items 9 and 10',
     title: 'Spreadsheet and data analysis work',
     description:
       'A cleaned dataset with manually verified Excel formulas, a properly labelled chart, and three structured insight statements.',
@@ -468,13 +468,13 @@ export const AUDIENCE_GROUPS = [
   },
   {
     icon: 'briefcase',
-    title: 'Job Seekers',
+    title: 'Job seekers',
     description:
       'Apply structured AI workflows to business correspondence, job application tracks, presentations, and a documented practical portfolio.',
   },
   {
     icon: 'building',
-    title: 'Working Professionals',
+    title: 'Working professionals',
     description:
       'Streamline daily emails, executive summaries, SOPs, meeting minutes, action trackers, and spreadsheet analysis.',
   },
@@ -511,7 +511,7 @@ export const FAQ_ITEMS = [
   {
     question: 'Who can join?',
     answer:
-      'The programme is open to Students, Job Seekers, Working Professionals, Freelancers, and Entrepreneurs. For specific eligibility or prerequisite questions, please contact the CADD Mantra team directly.',
+      'The programme is open to students, job seekers, working professionals, freelancers, and entrepreneurs. For eligibility or prerequisite questions, please contact the CADD Mantra team directly.',
   },
   {
     question: 'What will I learn?',
@@ -521,7 +521,7 @@ export const FAQ_ITEMS = [
   {
     question: 'Is the programme practical?',
     answer:
-      'Yes. Every single session includes a hands-on practical exercise and a concrete deliverable—building up to 10 portfolio items (such as a 20-template prompt library, business messages, a report and SOP, a research brief, slides, a poster, and spreadsheet analysis) plus a final capstone presentation.',
+      'Yes. Each session includes a hands-on exercise and a defined deliverable, building toward 10 portfolio items (including a 20-template prompt library, business messages, a report and SOP, a research brief, slides, a poster, and spreadsheet analysis) plus a final capstone presentation.',
   },
   {
     question: 'How can I enquire about admission?',

@@ -136,7 +136,7 @@ export function EnquiryForm({ open, onClose, inline = false }) {
 
       <form className="enquiry-form" onSubmit={handleSubmit} noValidate>
         <div className="enquiry-form__field">
-          <label htmlFor="enquiry-name">Full Name <span aria-hidden="true">*</span></label>
+          <label htmlFor="enquiry-name">Full name <span aria-hidden="true">*</span></label>
           <input
             autoComplete="name"
             id="enquiry-name"
@@ -152,7 +152,7 @@ export function EnquiryForm({ open, onClose, inline = false }) {
         </div>
 
         <div className="enquiry-form__field">
-          <label htmlFor="enquiry-mobile">Mobile Number <span aria-hidden="true">*</span></label>
+          <label htmlFor="enquiry-mobile">Mobile number <span aria-hidden="true">*</span></label>
           <input
             autoComplete="tel"
             id="enquiry-mobile"
@@ -170,7 +170,7 @@ export function EnquiryForm({ open, onClose, inline = false }) {
         </div>
 
         <div className="enquiry-form__field">
-          <label htmlFor="enquiry-email">Email Address <span aria-hidden="true">*</span></label>
+          <label htmlFor="enquiry-email">Email address <span aria-hidden="true">*</span></label>
           <input
             autoComplete="email"
             id="enquiry-email"
@@ -225,7 +225,7 @@ export function EnquiryForm({ open, onClose, inline = false }) {
         </div>
 
         {status === 'submitting' && (
-          <p className="enquiry-form__status" role="status">Submitting Enquiry...</p>
+          <p className="enquiry-form__status" role="status">Submitting enquiry...</p>
         )}
         {status === 'submitted' && (
           <div className="enquiry-form__status enquiry-form__status--success" role="status">
@@ -243,7 +243,7 @@ export function EnquiryForm({ open, onClose, inline = false }) {
         )}
 
         <button className="btn btn--primary enquiry-form__submit" type="submit" disabled={status === 'submitting'}>
-          {status === 'submitting' ? 'Submitting Enquiry...' : 'Submit Enquiry'}
+          {status === 'submitting' ? 'Submitting enquiry...' : 'Submit enquiry'}
         </button>
       </form>
     </section>

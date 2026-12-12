@@ -5,8 +5,8 @@ export function CourseSyllabus() {
     <section id="syllabus" className="section section--tinted">
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">Course Syllabus</span>
-          <h2 className="section-title">21-session structured curriculum</h2>
+          <span className="section-eyebrow">Course syllabus</span>
+          <h2 className="section-title">A structured 21-session curriculum</h2>
         </div>
 
         <div className="syllabus-overview-grid">

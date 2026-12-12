@@ -8,7 +8,7 @@ export function AdmissionCta() {
         <div className="cta-banner__box">
           <div>
             <span className="cta-banner__eyebrow">Admissions Open</span>
-            <h2 className="cta-banner__title">Start Building Your AI Skills</h2>
+            <h2 className="cta-banner__title">Start building your AI skills</h2>
             <p className="cta-banner__text">
               Learn practical AI skills and apply them to everyday and professional work.
             </p>
@@ -16,7 +16,7 @@ export function AdmissionCta() {
 
           <div className="cta-banner__actions">
             <a href="#hero-enquiry" className="btn btn--ghost-light">
-              <span>Open Enquiry Form</span>
+              <span>Open enquiry form</span>
               <Icon name="arrowRight" size={18} />
             </a>
 
@@ -32,7 +32,7 @@ export function AdmissionCta() {
 
             <a href={PHONE_HREF} className="btn btn--ghost-light">
               <Icon name="phone" size={18} />
-              <span>Call for Admission Details</span>
+              <span>Call for admission details</span>
             </a>
           </div>
         </div>

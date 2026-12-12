@@ -13,7 +13,7 @@ export function FaqSection() {
     <section id="faq" className="section section--tinted">
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">Frequently Asked Questions</span>
+          <span className="section-eyebrow">Frequently asked questions</span>
           <h2 className="section-title">Common questions about the programme</h2>
           <p className="section-subtitle">
             For batch fees, seat availability, or personalised guidance, please contact the CADD

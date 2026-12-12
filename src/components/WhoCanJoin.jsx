@@ -6,7 +6,7 @@ export function WhoCanJoin() {
     <section id="who-can-join" className="section section--tinted">
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">Who Can Join?</span>
+          <span className="section-eyebrow">Who can join?</span>
           <h2 className="section-title">Designed for everyday and professional workflows</h2>
           <p className="section-subtitle">
             Whether you are studying, applying for roles, managing office deliverables, serving
