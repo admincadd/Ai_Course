@@ -1,16 +1,16 @@
 import { AUDIENCE_GROUPS } from '../data/courseData';
 import entrepreneursImage from '../assets/audience/entrepreneurs.jpg';
 import freelancingImage from '../assets/audience/freelancing.jpg';
-import jobSeekersImage from '../assets/audience/job-seekers.jpg';
-import studentsImage from '../assets/audience/students.jpg';
+import jobSeekersImage from '../assets/audience/job-seekers.png';
+import studentsImage from '../assets/audience/students.png';
 import workingProfessionalImage from '../assets/audience/working-professional.jpg';
 
 const AUDIENCE_IMAGES = {
-  Students: studentsImage,
-  'Job seekers': jobSeekersImage,
-  'Working professionals': workingProfessionalImage,
-  Freelancers: freelancingImage,
-  Entrepreneurs: entrepreneursImage,
+  Students: { src: studentsImage, className: 'audience-card__image--cutout' },
+  'Job seekers': { src: jobSeekersImage, className: 'audience-card__image--cutout' },
+  'Working professionals': { src: workingProfessionalImage, className: '' },
+  Freelancers: { src: freelancingImage, className: '' },
+  Entrepreneurs: { src: entrepreneursImage, className: '' },
 };
 
 export function WhoCanJoin() {
@@ -27,21 +27,24 @@ export function WhoCanJoin() {
         </div>
 
         <div className="audience-grid">
-          {AUDIENCE_GROUPS.map((group) => (
-            <article key={group.title} className="audience-card">
-              <img
-                className="audience-card__image"
-                src={AUDIENCE_IMAGES[group.title]}
-                alt=""
-                width="72"
-                height="72"
-                loading="lazy"
-                decoding="async"
-              />
-              <h3 className="audience-card__title">{group.title}</h3>
-              <p className="audience-card__desc">{group.description}</p>
-            </article>
-          ))}
+          {AUDIENCE_GROUPS.map((group) => {
+            const image = AUDIENCE_IMAGES[group.title];
+            return (
+              <article key={group.title} className="audience-card">
+                <img
+                  className={`audience-card__image ${image.className}`}
+                  src={image.src}
+                  alt=""
+                  width="112"
+                  height="112"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <h3 className="audience-card__title">{group.title}</h3>
+                <p className="audience-card__desc">{group.description}</p>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
