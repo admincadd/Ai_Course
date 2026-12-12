@@ -1454,40 +1454,71 @@ button {
   color: var(--slate-300);
 }
 
-/* Floating Mobile WhatsApp Button */
-.floating-whatsapp {
+/* Floating contact shortcuts */
+.floating-contact-actions {
   position: fixed;
-  right: 16px;
-  bottom: 16px;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
   z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.floating-contact-actions[data-overlaps-content='true'] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.floating-contact {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 12px 18px;
+  gap: 10px;
+  min-height: 54px;
+  padding: 6px 16px 6px 6px;
   border-radius: 999px;
-  background-color: var(--whatsapp-600);
-  color: var(--white);
+  background: linear-gradient(145deg, #ffffff, #eaf0f5);
+  color: #10243b;
   font-size: 14px;
   font-weight: 700;
-  box-shadow: var(--shadow-md);
-  border: 2px solid var(--white);
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(2, 12, 27, 0.24), inset 0 1px 0 #ffffff;
+  transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
-.floating-whatsapp:hover {
-  background-color: var(--whatsapp-700);
+.floating-contact:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 11px 24px rgba(2, 12, 27, 0.3), inset 0 1px 0 #ffffff;
 }
 
-@media (min-width: 1024px) {
-  .floating-whatsapp {
-    display: none;
-  }
+.floating-contact:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
 }
 
-/* Add breathing room at bottom on mobile so floating button doesn't cover copyright */
+.floating-contact__icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 50%;
+  color: #ffffff;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.28),
+    0 3px 6px rgba(3, 18, 35, 0.22);
+}
+
+.floating-contact--call .floating-contact__icon {
+  background: linear-gradient(145deg, #26a4ff, #0878d1);
+}
+
+.floating-contact--whatsapp .floating-contact__icon {
+  background: linear-gradient(145deg, #32df83, #0b9b57);
+}
+
 @media (max-width: 1023px) {
   .site-footer {
-    padding-bottom: 80px;
+    padding-bottom: 150px;
   }
 }
 
@@ -1607,7 +1638,7 @@ h4 {
   display: flex;
   align-items: center;
   min-height: max(690px, calc(100svh - var(--header-height)));
-  padding: 54px 0 78px;
+  padding: clamp(42px, 5vw, 64px) 0 78px;
   overflow: hidden;
   color: #f4f7fb;
   background:
@@ -1640,7 +1671,7 @@ h4 {
 .hero-cinema__grid {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   opacity: 0.5;
   background-image:
@@ -1805,8 +1836,10 @@ h4 {
   inset: 14%;
   z-index: -1;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(43, 191, 232, 0.2), rgba(12, 43, 72, 0.08) 49%, transparent 72%);
-  filter: blur(18px);
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(54, 194, 238, 0.2), transparent 62%),
+    radial-gradient(ellipse at 70% 74%, rgba(8, 120, 249, 0.1), transparent 56%);
+  filter: blur(24px);
 }
 
 .hero-cinema__orbit {
@@ -1826,6 +1859,14 @@ h4 {
   width: 67%;
   border-color: rgba(245, 198, 75, 0.15);
   transform: translate(-50%, -50%) rotate(28deg) scaleY(0.42);
+}
+
+.hero-cinema__orbit--outer {
+  animation: hero-orbit-turn 52s linear infinite;
+}
+
+.hero-cinema__orbit--inner {
+  animation: hero-orbit-turn-reverse 68s linear infinite;
 }
 
 .hero-webgl-canvas,
@@ -1863,6 +1904,7 @@ h4 {
 
 .hero-cinema__scroll {
   position: absolute;
+  z-index: 1;
   right: max(24px, calc((100vw - 1300px) / 2));
   bottom: 22px;
   display: flex;
@@ -1880,6 +1922,16 @@ h4 {
   background: #48d9ff;
   transform-origin: left center;
   animation: scroll-line 2.4s ease-in-out infinite;
+}
+
+@keyframes hero-orbit-turn {
+  from { transform: translate(-50%, -50%) rotate(-24deg) scaleY(0.35); }
+  to { transform: translate(-50%, -50%) rotate(336deg) scaleY(0.35); }
+}
+
+@keyframes hero-orbit-turn-reverse {
+  from { transform: translate(-50%, -50%) rotate(28deg) scaleY(0.42); }
+  to { transform: translate(-50%, -50%) rotate(-332deg) scaleY(0.42); }
 }
 
 @keyframes scroll-line {
@@ -2348,9 +2400,25 @@ h4 {
   color: #f5c64b;
 }
 
-.floating-whatsapp {
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  border-radius: 4px;
+.hero-webgl-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-webgl-status {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  padding: 7px 12px;
+  border: 1px solid rgba(148, 183, 213, 0.3);
+  border-radius: 999px;
+  background: rgba(7, 17, 31, 0.72);
+  color: #d7e8f7;
+  font-size: 12px;
+  white-space: nowrap;
+  transform: translateX(-50%);
 }
 
 @media (min-width: 1024px) {
@@ -2914,13 +2982,16 @@ h4 {
 .hero.hero-cinema {
   color: #142b55;
   background:
-    radial-gradient(ellipse at 74% 44%, rgba(32, 200, 232, 0.17), transparent 36%),
-    radial-gradient(ellipse at 13% 14%, rgba(8, 120, 249, 0.1), transparent 34%),
+    radial-gradient(ellipse at 74% 44%, rgba(32, 200, 232, 0.2), transparent 36%),
+    radial-gradient(ellipse at 13% 14%, rgba(8, 120, 249, 0.12), transparent 34%),
+    radial-gradient(ellipse at 48% 100%, rgba(99, 145, 255, 0.07), transparent 40%),
     linear-gradient(118deg, #fff 4%, #f5f9ff 53%, #eaf3ff 100%);
 }
 
 .hero.hero-cinema::before {
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.92), rgba(245, 249, 255, 0.2) 72%);
+  background:
+    radial-gradient(ellipse at 74% 43%, rgba(75, 215, 255, 0.1), transparent 33%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.86), rgba(245, 249, 255, 0.12) 76%);
 }
 
 .hero.hero-cinema::after {
@@ -2930,13 +3001,17 @@ h4 {
 }
 
 .hero-cinema__grid {
-  opacity: 0.62;
+  opacity: 0.78;
   background-image:
-    radial-gradient(circle at 16% 24%, rgba(8, 120, 249, 0.54) 0 1.5px, transparent 2px),
-    radial-gradient(circle at 43% 61%, rgba(8, 120, 249, 0.42) 0 1.5px, transparent 2px),
-    radial-gradient(circle at 72% 31%, rgba(8, 120, 249, 0.46) 0 1.5px, transparent 2px),
-    linear-gradient(34deg, transparent 49.8%, rgba(8, 120, 249, 0.08) 50%, transparent 50.2%),
-    linear-gradient(146deg, transparent 49.8%, rgba(32, 200, 232, 0.08) 50%, transparent 50.2%);
+    radial-gradient(circle at 16% 24%, rgba(8, 120, 249, 0.62) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 43% 61%, rgba(8, 120, 249, 0.52) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 72% 31%, rgba(8, 120, 249, 0.58) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 86% 76%, rgba(32, 200, 232, 0.54) 0 1.5px, transparent 2.5px),
+    linear-gradient(34deg, transparent 49.8%, rgba(8, 120, 249, 0.15) 50%, transparent 50.2%),
+    linear-gradient(146deg, transparent 49.8%, rgba(32, 200, 232, 0.15) 50%, transparent 50.2%),
+    linear-gradient(18deg, transparent 49.8%, rgba(8, 120, 249, 0.09) 50%, transparent 50.2%);
+  background-size: 430px 290px, 430px 290px, 430px 290px, 430px 290px, 430px 290px, 430px 290px, 430px 290px;
+  mask-image: radial-gradient(ellipse at 72% 48%, #000 4%, transparent 82%);
 }
 
 .hero-cinema__eyebrow {
@@ -3515,8 +3590,14 @@ h4 {
     font-size: clamp(42px, 8vw, 60px);
   }
 
-  .hero-enquiry {
+  .hero-cinema__stage {
     grid-row: 2;
+    width: min(100%, 420px);
+    margin: 8px auto 0;
+  }
+
+  .hero-enquiry {
+    grid-row: 3;
     max-width: 560px;
     justify-self: center;
   }
@@ -3525,10 +3606,25 @@ h4 {
     padding: 22px;
   }
 
-  .hero-cinema__stage {
-    grid-row: 3;
-    width: min(100%, 480px);
-    margin: 0 auto;
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  .hero-cinema__actions {
+    flex-wrap: wrap;
+  }
+
+  .hero-cinema__actions .btn {
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cinema__grid,
+  .hero-cinema__grid::before,
+  .hero-cinema__grid::after,
+  .hero-cinema__orbit,
+  .hero-cinema__scroll-line {
+    animation: none;
   }
 }
 
@@ -3565,25 +3661,6 @@ h4 {
 .syllabus-overview-card__title {
   font-size: 18px;
   line-height: 1.4;
-}
-
-.syllabus-overview-topics {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: var(--space-2) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.syllabus-overview-topic {
-  padding: 6px 10px;
-  border: 1px solid var(--slate-200);
-  border-radius: 999px;
-  background: var(--navy-50);
-  color: var(--navy-900);
-  font-size: 13px;
-  line-height: 1.35;
 }
 
 .ai-tools {

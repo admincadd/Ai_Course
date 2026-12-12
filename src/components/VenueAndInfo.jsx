@@ -48,9 +48,7 @@ export function VenueAndInfo() {
 
             <address className="venue-address">
               <strong>{COURSE_META.venueName}</strong>
-              {COURSE_META.venueAddressLine1}
-              <br />
-              {COURSE_META.venueAddressLine2}
+              {COURSE_META.venueAddress}
             </address>
 
             <div className="venue-contact-links">

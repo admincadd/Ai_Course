@@ -21,8 +21,7 @@ export const COURSE_META = {
   startDate: '22 December 2026',
   classTime: '11:00 AM',
   venueName: 'CADD Mantra',
-  venueAddressLine1: 'Murli Bhawan, near Sriram Tower,',
-  venueAddressLine2: 'Hazratganj, Lucknow.',
+  venueAddress: 'G 17 to G 20, Murli Bhawan, 10-A, Ashok Marg, Hazratganj, Lucknow - 226001.',
   website: 'www.caddmantra.com',
 };
 
@@ -531,7 +530,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Where is the training centre located?',
-    answer:
-      'The training centre is located at CADD Mantra, Murli Bhawan, near Sriram Tower, Hazratganj, Lucknow.',
+    answer: `The training centre is located at CADD Mantra, ${COURSE_META.venueAddress}`,
   },
 ];

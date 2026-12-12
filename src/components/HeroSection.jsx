@@ -55,7 +55,11 @@ export function HeroSection() {
             </div>
           </div>
 
-          <div className="hero-cinema__stage parallax-visual" role="img" aria-label="Animated 3D neural AI core">
+          <div
+            className="hero-cinema__stage parallax-visual"
+            role="img"
+            aria-label="Animated 3D model preview"
+          >
             <div className="hero-cinema__stage-glow" />
             <div className="hero-cinema__orbit hero-cinema__orbit--outer" />
             <div className="hero-cinema__orbit hero-cinema__orbit--inner" />

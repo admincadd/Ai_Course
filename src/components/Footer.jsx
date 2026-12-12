@@ -33,9 +33,7 @@ export function Footer() {
             <p className="footer-contact-item">
               {COURSE_META.venueName}
               <br />
-              {COURSE_META.venueAddressLine1}
-              <br />
-              {COURSE_META.venueAddressLine2}
+              {COURSE_META.venueAddress}
             </p>
             <p className="footer-contact-item">
               Call / WhatsApp:{' '}
