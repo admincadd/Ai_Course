@@ -7,7 +7,6 @@ import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
-import { PortfolioSection } from './components/PortfolioSection';
 import { VenueAndInfo } from './components/VenueAndInfo';
 import { WhatYouLearn } from './components/WhatYouLearn';
 import { WhoCanJoin } from './components/WhoCanJoin';
@@ -30,7 +29,6 @@ export function App() {
         <CourseHighlights />
         <WhatYouLearn />
         <CourseSyllabus />
-        <PortfolioSection />
         <WhoCanJoin />
         <VenueAndInfo />
         <AdmissionCta />

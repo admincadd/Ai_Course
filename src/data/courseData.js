@@ -461,31 +461,26 @@ export const PORTFOLIO_OUTCOMES = [
 
 export const AUDIENCE_GROUPS = [
   {
-    icon: 'graduationCap',
     title: 'Students',
     description:
       'Create active-recall quizzes, structured Cornell or outline notes, two-week study plans, and verified research briefs.',
   },
   {
-    icon: 'briefcase',
     title: 'Job seekers',
     description:
       'Apply structured AI workflows to business correspondence, job application tracks, presentations, and a documented practical portfolio.',
   },
   {
-    icon: 'building',
     title: 'Working professionals',
     description:
       'Streamline daily emails, executive summaries, SOPs, meeting minutes, action trackers, and spreadsheet analysis.',
   },
   {
-    icon: 'laptop',
     title: 'Freelancers',
     description:
       'Build repeatable prompt templates, visual communication briefs, digital copywriting packs, and client-ready reports.',
   },
   {
-    icon: 'trendingUp',
     title: 'Entrepreneurs',
     description:
       'Use decision frameworks, marketing copy planning, data reporting, and standard operating procedures across day-to-day operations.',

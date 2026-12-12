@@ -2614,13 +2614,13 @@ h4 {
   .audience-card {
     min-height: 0;
     display: grid;
-    grid-template-columns: 42px minmax(0, 1fr);
+    grid-template-columns: 64px minmax(0, 1fr);
     align-items: center;
     gap: 4px 14px;
     padding: 16px 4px;
   }
 
-  .audience-card__icon {
+  .audience-card__image {
     grid-row: span 2;
   }
 
@@ -3856,10 +3856,16 @@ h4 {
   border-top-color: #20c8e8;
 }
 
-.audience-card__icon {
-  color: #075fc7;
-  background: #eff8ff;
-  border-color: #cfeef7;
+.audience-card__image {
+  display: block;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  border: 1px solid #dce7f5;
+  border-radius: 12px;
+  background: #fff;
+  object-fit: contain;
+  box-shadow: 0 6px 16px rgba(20, 43, 85, 0.1);
 }
 
 .venue-contact-link:hover {

@@ -1,5 +1,17 @@
 import { AUDIENCE_GROUPS } from '../data/courseData';
-import { Icon } from './Icons';
+import entrepreneursImage from '../assets/audience/entrepreneurs.jpg';
+import freelancingImage from '../assets/audience/freelancing.jpg';
+import jobSeekersImage from '../assets/audience/job-seekers.jpg';
+import studentsImage from '../assets/audience/students.jpg';
+import workingProfessionalImage from '../assets/audience/working-professional.jpg';
+
+const AUDIENCE_IMAGES = {
+  Students: studentsImage,
+  'Job seekers': jobSeekersImage,
+  'Working professionals': workingProfessionalImage,
+  Freelancers: freelancingImage,
+  Entrepreneurs: entrepreneursImage,
+};
 
 export function WhoCanJoin() {
   return (
@@ -17,9 +29,15 @@ export function WhoCanJoin() {
         <div className="audience-grid">
           {AUDIENCE_GROUPS.map((group) => (
             <article key={group.title} className="audience-card">
-              <span className="audience-card__icon">
-                <Icon name={group.icon} size={20} />
-              </span>
+              <img
+                className="audience-card__image"
+                src={AUDIENCE_IMAGES[group.title]}
+                alt=""
+                width="72"
+                height="72"
+                loading="lazy"
+                decoding="async"
+              />
               <h3 className="audience-card__title">{group.title}</h3>
               <p className="audience-card__desc">{group.description}</p>
             </article>
